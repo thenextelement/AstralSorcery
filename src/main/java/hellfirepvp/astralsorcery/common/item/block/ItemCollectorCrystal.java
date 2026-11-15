@@ -17,9 +17,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
-
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -113,12 +112,12 @@ public class ItemCollectorCrystal extends ItemBlockCustomName implements ItemHig
                 if (EnumGatedKnowledge.COLLECTOR_TYPE.canSee(tier)
                     && ResearchManager.clientProgress.hasConstellationDiscovered(c.getUnlocalizedName())) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.collect.type")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.collect.type")
                             + " "
-                            + ChatFormatting.BLUE
+                            + EnumChatFormatting.BLUE
                             + I18n.format(c.getUnlocalizedName()));
                 } else if (!missing.get()) {
-                    tooltip.add(ChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
+                    tooltip.add(EnumChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
                 }
             }
         }

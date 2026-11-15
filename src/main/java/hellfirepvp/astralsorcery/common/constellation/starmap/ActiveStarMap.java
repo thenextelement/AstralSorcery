@@ -19,12 +19,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.util.Constants;
 
 import com.google.common.base.Objects;
 import com.google.common.collect.Lists;
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import hellfirepvp.astralsorcery.common.constellation.ConstellationRegistry;
 import hellfirepvp.astralsorcery.common.constellation.DrawnConstellation;
@@ -218,8 +218,8 @@ public class ActiveStarMap {
                     0,
                     false));
         }
-        stack.setStackDisplayName(ChatFormatting.RESET + "Stardew"); // Big RIP. 1.10.2 has no dynamic translateable
-                                                                     // name integration here.
+        stack.setStackDisplayName(EnumChatFormatting.RESET + "Stardew"); // Big RIP. 1.10.2 has no dynamic translateable
+        // name integration here.
         // stack.setTranslatableName("potion.as.crafted.name");
         Collections.shuffle(applicableEffects);
         appendEffects(stack, applicableEffects);

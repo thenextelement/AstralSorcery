@@ -1,28 +1,28 @@
 package hellfirepvp.astralsorcery.common.util;
 
-import com.mojang.realmsclient.gui.ChatFormatting;
+import net.minecraft.util.EnumChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public enum EnumDyeColor {
 
-    WHITE(0, 15, "white", "white", 16383998, ChatFormatting.WHITE),
-    ORANGE(1, 14, "orange", "orange", 16351261, ChatFormatting.GOLD),
-    MAGENTA(2, 13, "magenta", "magenta", 13061821, ChatFormatting.AQUA),
-    LIGHT_BLUE(3, 12, "light_blue", "lightBlue", 3847130, ChatFormatting.BLUE),
-    YELLOW(4, 11, "yellow", "yellow", 16701501, ChatFormatting.YELLOW),
-    LIME(5, 10, "lime", "lime", 8439583, ChatFormatting.GREEN),
-    PINK(6, 9, "pink", "pink", 15961002, ChatFormatting.LIGHT_PURPLE),
-    GRAY(7, 8, "gray", "gray", 4673362, ChatFormatting.DARK_GRAY),
-    SILVER(8, 7, "silver", "silver", 10329495, ChatFormatting.GRAY),
-    CYAN(9, 6, "cyan", "cyan", 1481884, ChatFormatting.DARK_AQUA),
-    PURPLE(10, 5, "purple", "purple", 8991416, ChatFormatting.DARK_PURPLE),
-    BLUE(11, 4, "blue", "blue", 3949738, ChatFormatting.DARK_BLUE),
-    BROWN(12, 3, "brown", "brown", 8606770, ChatFormatting.GOLD),
-    GREEN(13, 2, "green", "green", 6192150, ChatFormatting.DARK_GREEN),
-    RED(14, 1, "red", "red", 11546150, ChatFormatting.DARK_RED),
-    BLACK(15, 0, "black", "black", 1908001, ChatFormatting.BLACK);
+    WHITE(0, 15, "white", "white", 16383998, EnumChatFormatting.WHITE),
+    ORANGE(1, 14, "orange", "orange", 16351261, EnumChatFormatting.GOLD),
+    MAGENTA(2, 13, "magenta", "magenta", 13061821, EnumChatFormatting.AQUA),
+    LIGHT_BLUE(3, 12, "light_blue", "lightBlue", 3847130, EnumChatFormatting.BLUE),
+    YELLOW(4, 11, "yellow", "yellow", 16701501, EnumChatFormatting.YELLOW),
+    LIME(5, 10, "lime", "lime", 8439583, EnumChatFormatting.GREEN),
+    PINK(6, 9, "pink", "pink", 15961002, EnumChatFormatting.LIGHT_PURPLE),
+    GRAY(7, 8, "gray", "gray", 4673362, EnumChatFormatting.DARK_GRAY),
+    SILVER(8, 7, "silver", "silver", 10329495, EnumChatFormatting.GRAY),
+    CYAN(9, 6, "cyan", "cyan", 1481884, EnumChatFormatting.DARK_AQUA),
+    PURPLE(10, 5, "purple", "purple", 8991416, EnumChatFormatting.DARK_PURPLE),
+    BLUE(11, 4, "blue", "blue", 3949738, EnumChatFormatting.DARK_BLUE),
+    BROWN(12, 3, "brown", "brown", 8606770, EnumChatFormatting.GOLD),
+    GREEN(13, 2, "green", "green", 6192150, EnumChatFormatting.DARK_GREEN),
+    RED(14, 1, "red", "red", 11546150, EnumChatFormatting.DARK_RED),
+    BLACK(15, 0, "black", "black", 1908001, EnumChatFormatting.BLACK);
 
     private static final EnumDyeColor[] META_LOOKUP = new EnumDyeColor[values().length];
     private static final EnumDyeColor[] DYE_DMG_LOOKUP = new EnumDyeColor[values().length];
@@ -37,10 +37,10 @@ public enum EnumDyeColor {
      * color.
      */
     private final float[] colorComponentValues;
-    private final ChatFormatting chatColor;
+    private final EnumChatFormatting chatColor;
 
     private EnumDyeColor(int metaIn, int dyeDamageIn, String nameIn, String unlocalizedNameIn, int colorValueIn,
-        ChatFormatting chatColorIn) {
+        EnumChatFormatting chatColorIn) {
         this.meta = metaIn;
         this.dyeDamage = dyeDamageIn;
         this.name = nameIn;

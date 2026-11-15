@@ -17,10 +17,9 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.input.Keyboard;
-
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -61,12 +60,12 @@ public abstract class ItemTunedCrystalBase extends ItemRockCrystalBase implement
                 if (EnumGatedKnowledge.CRYSTAL_TUNE.canSee(tier)
                     && ResearchManager.clientProgress.hasConstellationDiscovered(c.getUnlocalizedName())) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.attuned")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.attuned")
                             + " "
-                            + ChatFormatting.BLUE
+                            + EnumChatFormatting.BLUE
                             + I18n.format(c.getUnlocalizedName()));
                 } else if (!out.get()) {
-                    tooltip.add(ChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
+                    tooltip.add(EnumChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
                     out = Optional.of(true);
                 }
             }
@@ -76,12 +75,12 @@ public abstract class ItemTunedCrystalBase extends ItemRockCrystalBase implement
                 if (EnumGatedKnowledge.CRYSTAL_TUNE.canSee(tier)
                     && ResearchManager.clientProgress.hasConstellationDiscovered(tr.getUnlocalizedName())) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.trait")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.trait")
                             + " "
-                            + ChatFormatting.BLUE
+                            + EnumChatFormatting.BLUE
                             + I18n.format(tr.getUnlocalizedName()));
                 } else if (!out.get()) {
-                    tooltip.add(ChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
+                    tooltip.add(EnumChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
                 }
             }
         }

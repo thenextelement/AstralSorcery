@@ -26,8 +26,6 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.WeightedRandom;
 import net.minecraft.world.World;
 
-import com.mojang.realmsclient.gui.ChatFormatting;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import hellfirepvp.astralsorcery.AstralSorcery;
@@ -95,9 +93,9 @@ public class ItemConstellationPaper extends Item implements ItemHighlighted {
     public void addInformation(ItemStack stack, EntityPlayer playerIn, List<String> tooltip, boolean advanced) {
         IConstellation c = getConstellation(stack);
         if (c != null) {
-            tooltip.add(ChatFormatting.BLUE + I18n.format(c.getUnlocalizedName()));
+            tooltip.add(EnumChatFormatting.BLUE + I18n.format(c.getUnlocalizedName()));
         } else {
-            tooltip.add(ChatFormatting.GRAY + I18n.format("constellation.noInformation"));
+            tooltip.add(EnumChatFormatting.GRAY + I18n.format("constellation.noInformation"));
         }
     }
 

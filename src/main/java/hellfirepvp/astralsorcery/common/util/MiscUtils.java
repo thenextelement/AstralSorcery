@@ -25,6 +25,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.ChunkCoordIntPair;
@@ -34,8 +35,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.world.BlockEvent;
-
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import hellfirepvp.astralsorcery.AstralSorcery;
@@ -90,42 +89,42 @@ public class MiscUtils {
     }
 
     @Nonnull
-    public static ChatFormatting ChatFormattingForDye(EnumDyeColor color) {
+    public static EnumChatFormatting ChatFormattingForDye(EnumDyeColor color) {
         switch (color) {
             case WHITE:
-                return ChatFormatting.WHITE;
+                return EnumChatFormatting.WHITE;
             case ORANGE:
-                return ChatFormatting.GOLD;
+                return EnumChatFormatting.GOLD;
             case MAGENTA:
-                return ChatFormatting.DARK_PURPLE;
+                return EnumChatFormatting.DARK_PURPLE;
             case LIGHT_BLUE:
-                return ChatFormatting.DARK_AQUA;
+                return EnumChatFormatting.DARK_AQUA;
             case YELLOW:
-                return ChatFormatting.YELLOW;
+                return EnumChatFormatting.YELLOW;
             case LIME:
-                return ChatFormatting.GREEN;
+                return EnumChatFormatting.GREEN;
             case PINK:
-                return ChatFormatting.LIGHT_PURPLE;
+                return EnumChatFormatting.LIGHT_PURPLE;
             case GRAY:
-                return ChatFormatting.DARK_GRAY;
+                return EnumChatFormatting.DARK_GRAY;
             case SILVER:
-                return ChatFormatting.GRAY;
+                return EnumChatFormatting.GRAY;
             case CYAN:
-                return ChatFormatting.BLUE;
+                return EnumChatFormatting.BLUE;
             case PURPLE:
-                return ChatFormatting.DARK_PURPLE;
+                return EnumChatFormatting.DARK_PURPLE;
             case BLUE:
-                return ChatFormatting.DARK_BLUE;
+                return EnumChatFormatting.DARK_BLUE;
             case BROWN:
-                return ChatFormatting.GOLD;
+                return EnumChatFormatting.GOLD;
             case GREEN:
-                return ChatFormatting.DARK_GREEN;
+                return EnumChatFormatting.DARK_GREEN;
             case RED:
-                return ChatFormatting.DARK_RED;
+                return EnumChatFormatting.DARK_RED;
             case BLACK:
-                return ChatFormatting.DARK_GRAY; // Black is unreadable. fck that.
+                return EnumChatFormatting.DARK_GRAY; // Black is unreadable. fck that.
             default:
-                return ChatFormatting.WHITE;
+                return EnumChatFormatting.WHITE;
         }
     }
 

@@ -17,11 +17,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.opengl.GL11;
 
 import com.google.common.collect.Lists;
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import hellfirepvp.astralsorcery.client.ClientScheduler;
@@ -159,7 +159,7 @@ public class JournalPageRecipe implements IJournalPage {
                                 Minecraft.getMinecraft().thePlayer,
                                 Minecraft.getMinecraft().gameSettings.advancedItemTooltips));
                     } catch (Throwable tr) {
-                        tooltip.add(ChatFormatting.RED + "<Error upon trying to get this item's tooltip>");
+                        tooltip.add(EnumChatFormatting.RED + "<Error upon trying to get this item's tooltip>");
                     }
                     RegistryBookLookups.LookupInfo lookup = RegistryBookLookups
                         .tryGetPage(Minecraft.getMinecraft().thePlayer, Side.CLIENT, stack);

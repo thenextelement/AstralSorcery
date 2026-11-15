@@ -17,10 +17,9 @@ import javax.annotation.Nullable;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.input.Keyboard;
-
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -148,18 +147,18 @@ public class CrystalProperties {
                 boolean missing = false;
                 if (EnumGatedKnowledge.CRYSTAL_SIZE.canSee(tier)) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.size")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.size")
                             + ": "
-                            + (prop.getSize() == maxSize ? ChatFormatting.GOLD : ChatFormatting.BLUE)
+                            + (prop.getSize() == maxSize ? EnumChatFormatting.GOLD : EnumChatFormatting.BLUE)
                             + prop.getSize());
                 } else {
                     missing = true;
                 }
                 if (EnumGatedKnowledge.CRYSTAL_PURITY.canSee(tier)) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.purity")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.purity")
                             + ": "
-                            + (prop.getPurity() == 100 ? ChatFormatting.GOLD : ChatFormatting.BLUE)
+                            + (prop.getPurity() == 100 ? EnumChatFormatting.GOLD : EnumChatFormatting.BLUE)
                             + prop.getPurity()
                             + "%");
                 } else {
@@ -167,21 +166,23 @@ public class CrystalProperties {
                 }
                 if (EnumGatedKnowledge.CRYSTAL_COLLECT.canSee(tier)) {
                     tooltip.add(
-                        ChatFormatting.GRAY + I18n.format("crystal.collectivity")
+                        EnumChatFormatting.GRAY + I18n.format("crystal.collectivity")
                             + ": "
-                            + (prop.getCollectiveCapability() == 100 ? ChatFormatting.GOLD : ChatFormatting.BLUE)
+                            + (prop.getCollectiveCapability() == 100 ? EnumChatFormatting.GOLD
+                                : EnumChatFormatting.BLUE)
                             + prop.getCollectiveCapability()
                             + "%");
                 } else {
                     missing = true;
                 }
                 if (missing) {
-                    tooltip.add(ChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
+                    tooltip.add(EnumChatFormatting.GRAY + I18n.format("progress.missing.knowledge"));
                 }
                 return Optional.of(missing);
             } else {
                 tooltip.add(
-                    ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("misc.moreInformation"));
+                    EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString()
+                        + I18n.format("misc.moreInformation"));
                 return Optional.empty();
             }
         }

@@ -12,10 +12,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.input.Keyboard;
-
-import com.mojang.realmsclient.gui.ChatFormatting;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -82,15 +81,20 @@ public class ItemInfusedGlass extends Item {
         if (map != null) {
             if (Keyboard.isKeyDown(42) || Keyboard.isKeyDown(54)) {
                 for (IConstellation c : map.getConstellations()) {
-                    String out = ChatFormatting.GRAY + "- " + ChatFormatting.BLUE + I18n.format(c.getUnlocalizedName());
+                    String out = EnumChatFormatting.GRAY + "- "
+                        + EnumChatFormatting.BLUE
+                        + I18n.format(c.getUnlocalizedName());
                     if (playerIn.capabilities.isCreativeMode) {
-                        out += ChatFormatting.LIGHT_PURPLE + " (Creative) " + (int) (map.getPercentage(c) * 100) + "%";
+                        out += EnumChatFormatting.LIGHT_PURPLE + " (Creative) "
+                            + (int) (map.getPercentage(c) * 100)
+                            + "%";
                     }
                     tooltip.add(out);
                 }
             } else {
                 tooltip.add(
-                    ChatFormatting.DARK_GRAY + ChatFormatting.ITALIC.toString() + I18n.format("misc.moreInformation"));
+                    EnumChatFormatting.DARK_GRAY + EnumChatFormatting.ITALIC.toString()
+                        + I18n.format("misc.moreInformation"));
             }
             tooltip.add("");
         }
