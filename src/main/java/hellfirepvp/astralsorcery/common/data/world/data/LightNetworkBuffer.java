@@ -196,6 +196,11 @@ public class LightNetworkBuffer extends CachedWorldData {
         return chunkSortedData.get(pos);
     }
 
+    /** True while no chunk of this world holds any network data. */
+    public boolean hasNoNetwork() {
+        return chunkSortedData.isEmpty();
+    }
+
     @Nullable
     public ChunkSectionNetworkData getSectionData(BlockPos pos) {
         return getSectionData(new ChunkCoordIntPair(pos.chunkX(), pos.chunkZ()), (pos.getY() & 255) >> 4);

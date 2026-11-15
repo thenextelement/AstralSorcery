@@ -277,6 +277,8 @@ public class WorldNetworkHandler {
     // Collects a 3x3 field of chunkData, centered around the given pos.
     // Might be empty, if there's no network nearby.
     private List<LightNetworkBuffer.ChunkSectionNetworkData> getAffectedChunkSections(BlockPos centralPos) {
+        // Every block change in the world asks: with no starlight network anywhere there is nothing to collect
+        if (buffer.hasNoNetwork()) return java.util.Collections.emptyList();
         List<LightNetworkBuffer.ChunkSectionNetworkData> dataList = new LinkedList<>();
         ChunkCoordIntPair central = new ChunkCoordIntPair(centralPos.chunkX(), centralPos.chunkZ());
         int posYLevel = (centralPos.getY() & 255) >> 4;
