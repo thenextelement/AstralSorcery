@@ -15,7 +15,7 @@ celestial crystals, flare light, world illuminator, map drawing table, mantles (
 orrery, altars and their recipes.
 
 ## Missing: content
-- [ ] Infused wood set (log, planks, arch, column, engraved, enriched, infused, stairs, slab)
+- [x] Infused wood set (log, planks, arch, column, engraved, enriched, infused, stairs, slab): blocks, 1.16 textures, luminous crafting table recipes, infuser recipe (raw -> vibrant), logs in liquid starlight -> infused wood. Sim-tested (registration, liquid starlight conversion); not yet seen in a client; no journal page yet (step 5).
 - [ ] Resonating gem; gem crystal clusters (sky/day/night) and perk gems
 - [ ] Refraction table (enchantment amulet engraving, 1.16's replacement for the 1.12 lens engraving)
 - [ ] Enchantment amulet

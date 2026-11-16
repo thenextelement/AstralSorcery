@@ -183,8 +183,46 @@ public class FluidBlockLiquidStarlight extends BlockFluidClassic {
 
         if (entityIn instanceof EntityPlayer) {
             ((EntityPlayer) entityIn).addPotionEffect(new PotionEffect(Potion.nightVision.getId(), 300, 0, true));
-        } else if (entityIn instanceof EntityItem) {
-
+        } else if (entityIn instanceof EntityItem && !worldIn.isRemote) {
+            infuseWood((EntityItem) entityIn);
         }
+    }
+
+    private static final String INFUSE_TICKS = "astralsorcery:infusedWoodTicks";
+
+    /**
+     * 1.16's liquid starlight recipe: logs resting in liquid starlight start turning into infused wood after five
+     * ticks, then one log each tick.
+     */
+    private static void infuseWood(EntityItem item) {
+        net.minecraft.item.ItemStack stack = item.getEntityItem();
+        if (stack == null || stack.stackSize <= 0 || !isLog(stack)) return;
+        net.minecraft.nbt.NBTTagCompound data = item.getEntityData();
+        int ticks = data.getInteger(INFUSE_TICKS) + 1;
+        data.setInteger(INFUSE_TICKS, ticks);
+        if (ticks <= 5) return;
+        stack = stack.copy();
+        stack.stackSize--;
+        if (stack.stackSize <= 0) item.setDead();
+        else item.setEntityItemStack(stack);
+        EntityItem out = new EntityItem(
+            item.worldObj,
+            item.posX,
+            item.posY,
+            item.posZ,
+            hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.RAW.asStack());
+        item.worldObj.spawnEntityInWorld(out);
+        hellfirepvp.astralsorcery.AstralSorcery.log.debug(
+            "Liquid starlight turned a log into infused wood at {},{},{}",
+            (int) item.posX,
+            (int) item.posY,
+            (int) item.posZ);
+    }
+
+    private static boolean isLog(net.minecraft.item.ItemStack stack) {
+        for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(stack)) {
+            if ("logWood".equals(net.minecraftforge.oredict.OreDictionary.getOreName(id))) return true;
+        }
+        return false;
     }
 }

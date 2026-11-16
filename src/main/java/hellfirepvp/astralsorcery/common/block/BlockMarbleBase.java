@@ -37,10 +37,19 @@ public abstract class BlockMarbleBase extends Block implements BlockCustomName, 
     @SideOnly(Side.CLIENT)
     private IIcon[] pillarIcons;
 
+    /** Texture name of the pillar's parts: "pillar" for marble, "column" for infused wood. */
+    private final String pillarName;
+
     protected BlockMarbleBase(String name, String texturePrefix, String[] variantNames) {
-        super(Material.rock);
+        this(name, texturePrefix, variantNames, Material.rock, "pillar");
+    }
+
+    protected BlockMarbleBase(String name, String texturePrefix, String[] variantNames, Material material,
+        String pillarName) {
+        super(material);
         this.texturePrefix = texturePrefix;
         this.variantNames = variantNames;
+        this.pillarName = pillarName;
         setBlockName(name);
         setHardness(1.0F);
         setHarvestLevel("pickaxe", 1);
@@ -140,7 +149,7 @@ public abstract class BlockMarbleBase extends Block implements BlockCustomName, 
             icons[i] = reg.registerIcon("astralsorcery:" + texturePrefix + "_" + variantNames[i]);
         }
         pillarIcons = new IIcon[Tex.values().length];
-        String p = "astralsorcery:" + texturePrefix + "_pillar";
+        String p = "astralsorcery:" + texturePrefix + "_" + pillarName;
         pillarIcons[Tex.PILLAR.ordinal()] = icons[PILLAR_META];
         pillarIcons[Tex.TOP.ordinal()] = reg.registerIcon(p + "_top");
         pillarIcons[Tex.BOTTOM.ordinal()] = reg.registerIcon(p + "_bottom");

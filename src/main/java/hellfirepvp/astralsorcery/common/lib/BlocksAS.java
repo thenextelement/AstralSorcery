@@ -59,6 +59,9 @@ public class BlocksAS {
     public static BlockMarble blockMarble;
     public static BlockMarbleStairs blockMarbleStairs;
     public static BlockMarbleSlab blockMarbleSlab, blockMarbleDoubleSlab;
+    public static hellfirepvp.astralsorcery.common.block.BlockInfusedWood infusedWood;
+    public static hellfirepvp.astralsorcery.common.block.BlockInfusedWoodStairs infusedWoodStairs;
+    public static hellfirepvp.astralsorcery.common.block.BlockInfusedWoodSlab infusedWoodSlab, infusedWoodDoubleSlab;
     public static BlockBlackMarble blockBlackMarble;
     public static BlockFlareLight blockVolatileLight;
     public static BlockWorldIlluminator blockIlluminator;

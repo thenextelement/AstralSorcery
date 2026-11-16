@@ -178,6 +178,20 @@ public class RegistryBlocks {
 
         blockBlackMarble = registerBlockCustomName(new BlockBlackMarble());
 
+        // 1.16: infused wood set
+        infusedWood = registerBlockCustomName(new hellfirepvp.astralsorcery.common.block.BlockInfusedWood());
+        infusedWoodStairs = registerBlock(new hellfirepvp.astralsorcery.common.block.BlockInfusedWoodStairs());
+        infusedWoodSlab = new hellfirepvp.astralsorcery.common.block.BlockInfusedWoodSlab(false);
+        infusedWoodDoubleSlab = new hellfirepvp.astralsorcery.common.block.BlockInfusedWoodSlab(true);
+        GameRegistry.registerBlock(
+            infusedWoodSlab,
+            hellfirepvp.astralsorcery.common.item.block.ItemBlockInfusedWoodSlab.class,
+            "BlockInfusedWoodSlab");
+        GameRegistry.registerBlock(
+            infusedWoodDoubleSlab,
+            hellfirepvp.astralsorcery.common.item.block.ItemBlockInfusedWoodSlab.class,
+            "BlockInfusedWoodDoubleSlab");
+
         blockVolatileLight = registerBlock(new BlockFlareLight());
 
         // Mechanics

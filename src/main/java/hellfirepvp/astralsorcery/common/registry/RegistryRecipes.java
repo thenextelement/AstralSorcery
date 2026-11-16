@@ -485,6 +485,65 @@ public class RegistryRecipes {
     }
 
     @SuppressWarnings("unchecked")
+    /**
+     * 1.16 infused wood: everything is cut from infused wood planks at the luminous crafting table (40 ticks, 100
+     * starlight each); vibrant infused wood comes from the starlight infuser.
+     */
+    private static void initInfusedWoodRecipes() {
+        ItemStack planks = hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.PLANKS.asStack();
+        DiscoveryRecipe r;
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.PLANKS.asStack(4))
+                .addPart(
+                    hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.RAW.asStack(),
+                    ShapedRecipeSlot.CENTER));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.ARCH.asStack(2))
+                .addPart(planks, ShapedRecipeSlot.LEFT, ShapedRecipeSlot.CENTER));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.COLUMN.asStack(2))
+                .addPart(planks, ShapedRecipeSlot.UPPER_CENTER, ShapedRecipeSlot.CENTER));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.ENGRAVED.asStack(4))
+                .addPart(
+                    planks,
+                    ShapedRecipeSlot.UPPER_CENTER,
+                    ShapedRecipeSlot.LEFT,
+                    ShapedRecipeSlot.RIGHT,
+                    ShapedRecipeSlot.LOWER_CENTER));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.ENRICHED.asStack(4))
+                .addPart(
+                    planks,
+                    ShapedRecipeSlot.UPPER_CENTER,
+                    ShapedRecipeSlot.LEFT,
+                    ShapedRecipeSlot.RIGHT,
+                    ShapedRecipeSlot.LOWER_CENTER)
+                .addPart(ItemCraftingComponent.MetaType.AQUAMARINE.asStack(), ShapedRecipeSlot.CENTER));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(new ItemStack(BlocksAS.infusedWoodSlab, 6, 0))
+                .addPart(planks, ShapedRecipeSlot.LEFT, ShapedRecipeSlot.CENTER, ShapedRecipeSlot.RIGHT));
+        r.setPassiveStarlightRequirement(100);
+        r = registerDiscoveryRecipe(
+            new ShapedRecipe(new ItemStack(BlocksAS.infusedWoodStairs, 8)).addPart(
+                planks,
+                ShapedRecipeSlot.UPPER_LEFT,
+                ShapedRecipeSlot.LEFT,
+                ShapedRecipeSlot.CENTER,
+                ShapedRecipeSlot.LOWER_LEFT,
+                ShapedRecipeSlot.LOWER_CENTER,
+                ShapedRecipeSlot.LOWER_RIGHT));
+        r.setPassiveStarlightRequirement(100);
+        hellfirepvp.astralsorcery.common.crafting.infusion.InfusionRecipeRegistry.registerBasicInfusion(
+            hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.INFUSED.asStack(),
+            hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.RAW.asStack());
+    }
+
     private static void addRecipe(CraftingManager manager, net.minecraft.item.crafting.IRecipe recipe) {
         manager.getRecipeList()
             .add(recipe);
@@ -552,6 +611,8 @@ public class RegistryRecipes {
         rGlassLensSpectral.setAttItem(
             ItemCraftingComponent.MetaType.STARDUST.asStack(),
             AttunementRecipe.AttunementAltarSlot.values());
+
+        initInfusedWoodRecipes();
 
         rIlluminationPowder = registerDiscoveryRecipe(
             new ShapedRecipe(new ItemStack(ItemsAS.illuminationPowder, 16))
