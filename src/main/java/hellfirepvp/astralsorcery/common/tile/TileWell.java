@@ -22,8 +22,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -61,7 +59,6 @@ public class TileWell extends TileReceiverBaseInventory implements net.minecraft
 
     private static final Random rand = new Random();
     private static final int MAX_CAPACITY = 2000;
-    private static final Log log = LogFactory.getLog(TileWell.class);
 
     private WellLiquefaction.LiquefactionEntry running = null;
 
