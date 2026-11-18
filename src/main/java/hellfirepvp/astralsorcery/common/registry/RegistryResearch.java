@@ -11,6 +11,7 @@ package hellfirepvp.astralsorcery.common.registry;
 import static hellfirepvp.astralsorcery.common.registry.RegistryBookLookups.registerItemLookup;
 
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -343,7 +344,7 @@ public class RegistryResearch {
 
         ResearchNode resOtherOres = new ResearchNode(
             new ItemStack[] { new ItemStack(Blocks.coal_block), new ItemStack(Blocks.sand),
-                new ItemStack(Blocks.diamond_ore), new ItemStack(Blocks.nether_wart, 9), new ItemStack(Blocks.pumpkin),
+                new ItemStack(Blocks.diamond_ore), new ItemStack(Items.nether_wart, 9), new ItemStack(Blocks.pumpkin),
                 new ItemStack(Blocks.lapis_block) },
             "TRANSMUTATION_ORES",
             3,
