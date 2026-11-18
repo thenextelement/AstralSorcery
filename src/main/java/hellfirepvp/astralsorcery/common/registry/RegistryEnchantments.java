@@ -9,7 +9,6 @@ import java.util.List;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraftforge.common.MinecraftForge;
 
-import hellfirepvp.astralsorcery.AstralSorcery;
 import hellfirepvp.astralsorcery.common.enchantment.EnchantmentNightVision;
 import hellfirepvp.astralsorcery.common.enchantment.EnchantmentPlayerWornTick;
 import hellfirepvp.astralsorcery.common.enchantment.EnchantmentScorchingHeat;
@@ -41,7 +40,7 @@ public class RegistryEnchantments {
     }
 
     private static <T extends Enchantment> T register(T e) {
-        e.setName(AstralSorcery.MODID + ":" + e.getName());
+        // (1.12 set a registry name here; renaming in 1.7.10 broke the lang keys "enchantment.as.*")
         MinecraftForge.EVENT_BUS.register(e);
         if (e instanceof EnchantmentPlayerWornTick) {
             wearableTickEnchantments.add((EnchantmentPlayerWornTick) e);
