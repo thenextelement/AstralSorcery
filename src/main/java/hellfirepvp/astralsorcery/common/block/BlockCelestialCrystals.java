@@ -162,7 +162,7 @@ public class BlockCelestialCrystals extends BlockContainer implements IBlockStar
                 }
                 break;
         }
-        return (ArrayList<ItemStack>) drops;
+        return new ArrayList<>(drops); // the list may be a LinkedList
     }
 
     private boolean checkSafety(World world, BlockPos pos) {

@@ -162,7 +162,7 @@ public class BlockStructural extends BlockContainer implements BlockCustomName {
             /// out.add(new ItemStack(BlocksAS.attunementAltar));
             /// break;
         }
-        return (ArrayList<ItemStack>) out;
+        return new ArrayList<>(out); // the list may be a LinkedList
     }
 
     @Override
