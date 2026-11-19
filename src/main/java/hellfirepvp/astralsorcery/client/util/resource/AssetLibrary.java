@@ -31,6 +31,12 @@ public class AssetLibrary implements IResourceManagerReloadListener {
 
     public static AssetLibrary resReloadInstance = new AssetLibrary();
     public static boolean reloading = false;
+    /**
+     * Registering the listener in pre-init runs a reload right away, and Forge's full resource refresh at the end of
+     * start-up runs it again, so every preloaded texture was decoded and uploaded twice. Textures load on first bind
+     * anyway, so the first call (the registration) is skipped.
+     */
+    public static boolean skipRegistrationReload = false;
 
     private static Map<AssetLoader.SubLocation, Map<String, BindableResource>> loadedTextures = new HashMap<>();
 
@@ -54,6 +60,10 @@ public class AssetLibrary implements IResourceManagerReloadListener {
 
     @Override
     public void onResourceManagerReload(@Nullable IResourceManager resourceManager) {
+        if (skipRegistrationReload) {
+            skipRegistrationReload = false;
+            return;
+        }
         if (reloading) return;
         reloading = true;
         AstralSorcery.log.info("[AssetLibrary] Refreshing and Invalidating Resources");

@@ -105,9 +105,12 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void preInit() {
         try {
+            AssetLibrary.skipRegistrationReload = true;
             ((IReloadableResourceManager) Minecraft.getMinecraft()
                 .getResourceManager()).registerReloadListener(AssetLibrary.resReloadInstance);
+            AssetLibrary.skipRegistrationReload = false;
         } catch (Exception exc) {
+            AssetLibrary.skipRegistrationReload = false;
             AstralSorcery.log.warn(
                 "AstralSorcery: Could not add AssetLibrary to resource manager! Texture reloading will have no effect on AstralSorcery textures.");
             AssetLibrary.resReloadInstance.onResourceManagerReload(null);
