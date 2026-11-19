@@ -68,6 +68,29 @@ public abstract class WorldGenAttributeStructure extends WorldGenAttributeCommon
         }
     }
 
+    /** Where the template's origin goes for a generation position (the desert shrine sits one lower). */
+    protected hellfirepvp.astralsorcery.common.util.BlockPos placementOrigin(
+        hellfirepvp.astralsorcery.common.util.BlockPos pos) {
+        return pos;
+    }
+
+    /**
+     * MQ: never build over another generator's work. Every block the template would set must replace natural ground,
+     * water, plants or air: no trees (a greatwood, a vanilla oak), no other structure (a Travel Hut, a village house),
+     * nothing with a tile entity. Otherwise this site is skipped.
+     */
+    @Override
+    public void tryGenerateAtPosition(hellfirepvp.astralsorcery.common.util.BlockPos pos, World world,
+        java.util.Random random) {
+        hellfirepvp.astralsorcery.common.util.BlockPos o = placementOrigin(pos);
+        for (hellfirepvp.astralsorcery.common.util.BlockPos rel : getStructureTemplate().getPattern()
+            .keySet()) {
+            int x = o.getX() + rel.getX(), y = o.getY() + rel.getY(), z = o.getZ() + rel.getZ();
+            if (!hellfirepvp.astralsorcery.common.world.NaturalGround.isNatural(world, x, y, z, false)) return;
+        }
+        super.tryGenerateAtPosition(pos, world, random);
+    }
+
     @Override
     protected void loadAdditionalConfigEntries(Configuration cfg) {
         super.loadAdditionalConfigEntries(cfg);

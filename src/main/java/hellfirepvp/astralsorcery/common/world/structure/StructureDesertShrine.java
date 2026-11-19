@@ -37,6 +37,11 @@ public class StructureDesertShrine extends WorldGenAttributeStructure {
     }
 
     @Override
+    protected BlockPos placementOrigin(BlockPos pos) {
+        return pos.down();
+    }
+
+    @Override
     public void generate(BlockPos pos, World world, Random rand) {
         getStructureTemplate().placeInWorld(world, pos.down());
         getBuffer(world).markStructureGeneration(pos, getStructureType());
