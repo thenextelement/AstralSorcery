@@ -53,6 +53,23 @@ public class StructureGenBuffer extends CachedWorldData {
         return closest;
     }
 
+    /**
+     * The generated structure of this type nearest to (x, z), or null when none has generated yet. Used by Et Futurum's
+     * {@code /locate structure astralsorcery:<type>}; structures in chunks nobody has visited are not known.
+     */
+    public BlockPos getClosest(StructureType type, int x, int z) {
+        BlockPos best = null;
+        double bd = Double.MAX_VALUE;
+        for (BlockPos p : generatedStructures.get(type)) {
+            double dx = p.getX() - x, dz = p.getZ() - z, d = dx * dx + dz * dz;
+            if (d < bd) {
+                bd = d;
+                best = p;
+            }
+        }
+        return best;
+    }
+
     @Override
     public void readFromNBT(NBTTagCompound compound) {
         for (StructureType type : StructureType.values()) {

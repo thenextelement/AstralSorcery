@@ -93,9 +93,40 @@ public class AstralSorcery {
         proxy.init();
     }
 
+    /**
+     * {@code /locate structure astralsorcery:small_shrine|ancient_shrine|desert_shrine} through Et Futurum's locate
+     * command (reached by reflection, so Et Futurum stays optional). Finds the nearest shrine that has generated.
+     */
+    private static void registerLocate() {
+        try {
+            java.lang.reflect.Method reg = Class.forName("ganymedes01.etfuturum.command.CommandLocate")
+                .getMethod("registerStructure", String.class, java.util.function.BiFunction.class);
+            String[][] ids = { { "small_shrine", "SMALL" }, { "ancient_shrine", "MOUNTAIN" },
+                { "desert_shrine", "DESERT" } };
+            for (String[] id : ids) {
+                hellfirepvp.astralsorcery.common.data.world.data.StructureGenBuffer.StructureType type = hellfirepvp.astralsorcery.common.data.world.data.StructureGenBuffer.StructureType
+                    .valueOf(id[1]);
+                java.util.function.BiFunction<net.minecraft.world.World, int[], int[]> finder = (world, xz) -> {
+                    hellfirepvp.astralsorcery.common.data.world.data.StructureGenBuffer buf = hellfirepvp.astralsorcery.common.data.world.WorldCacheManager
+                        .getOrLoadData(
+                            world,
+                            hellfirepvp.astralsorcery.common.data.world.WorldCacheManager.SaveKey.STRUCTURE_GEN);
+                    hellfirepvp.astralsorcery.common.util.BlockPos p = buf.getClosest(type, xz[0], xz[1]);
+                    return p == null ? null : new int[] { p.getX(), p.getY(), p.getZ() };
+                };
+                reg.invoke(null, "astralsorcery:" + id[0], finder);
+            }
+        } catch (ClassNotFoundException e) {
+            // Et Futurum not installed
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            log.warn("Couldn't register shrines with /locate", e);
+        }
+    }
+
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit();
+        registerLocate();
     }
 
     @Mod.EventHandler
