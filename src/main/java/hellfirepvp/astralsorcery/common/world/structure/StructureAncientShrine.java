@@ -46,6 +46,7 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
     @Override
     public boolean fulfillsSpecificConditions(BlockPos pos, World world, Random random) {
         if (!isApplicableBiome(world, pos)) return false;
+        if (onLiquid(world, pos.getX(), pos.getY(), pos.getZ())) return false;
         if (!canSpawnShrineCorner(world, pos.add(-7, 0, 7))) return false;
         if (!canSpawnShrineCorner(world, pos.add(7, 0, -7))) return false;
         if (!canSpawnShrineCorner(world, pos.add(7, 0, 7))) return false;
@@ -65,7 +66,18 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
         int dY = world.getTopSolidOrLiquidBlock(pos.getX(), pos.getZ());
         return dY >= cfgEntry.getMinY() && dY <= cfgEntry.getMaxY()
             && Math.abs(dY - pos.getY()) <= 6
+            && !onLiquid(world, pos.getX(), dY, pos.getZ())
             && isApplicableBiome(world, pos);
+    }
+
+    /**
+     * Whether the ground at this column's surface is water or lava: with biome rules ignored (MQ lets ancient shrines
+     * spawn in any biome) a shrine could otherwise stand in the sea, a lake or a river.
+     */
+    private static boolean onLiquid(World world, int x, int surfaceY, int z) {
+        return world.getBlock(x, surfaceY - 1, z)
+            .getMaterial()
+            .isLiquid();
     }
 
     private boolean isApplicableBiome(World world, BlockPos pos) {
