@@ -91,6 +91,8 @@ public class CommandAstralSorcery extends CommandBase {
             String identifier = args[0];
             if (identifier.equalsIgnoreCase("help")) {
                 displayHelp(sender);
+            } else if (identifier.equalsIgnoreCase("eclipse")) {
+                startEclipse(sender, args.length > 1 ? args[1] : "solar");
             } else if (identifier.equalsIgnoreCase("constellation") || identifier.equalsIgnoreCase("constellations")) {
                 if (args.length == 1) {
                     listConstellations(sender);
@@ -264,9 +266,48 @@ public class CommandAstralSorcery extends CommandBase {
         return names;
     }
 
+    /**
+     * Jumps the world time to the start of the next solar (every 36 days) or lunar (every 68 days) eclipse. Eclipses
+     * follow world time, so this is what /time does: every dimension's clock moves together.
+     */
+    private void startEclipse(ICommandSender sender, String kind) {
+        boolean lunar = kind.equalsIgnoreCase("lunar");
+        if (!lunar && !kind.equalsIgnoreCase("solar")) {
+            sender.addChatMessage(new ChatComponentText("§cUse /astralsorcery eclipse solar|lunar"));
+            return;
+        }
+        long cycle = lunar ? 1632000L : 864000L, start = lunar ? 15600L : 3600L;
+        long now = sender.getEntityWorld()
+            .getWorldTime();
+        long target = now - Math.floorMod(now, cycle) + start;
+        while (target <= now || target <= 24000L) target += cycle;
+        net.minecraft.server.MinecraftServer server = net.minecraft.server.MinecraftServer.getServer();
+        for (net.minecraft.world.WorldServer w : server.worldServers) w.setWorldTime(target);
+        sender.addChatMessage(
+            new ChatComponentText(
+                "§aStarted a " + (lunar ? "lunar" : "solar")
+                    + " eclipse ("
+                    + (target - now) / 24000L
+                    + " days ahead)."));
+    }
+
     @Override
     @SuppressWarnings("rawtypes")
     public List addTabCompletionOptions(ICommandSender sender, String[] args) {
+        if (args.length == 1) return getListOfStringsMatchingLastWord(
+            args,
+            "help",
+            "constellation",
+            "research",
+            "progress",
+            "reset",
+            "charge",
+            "attune",
+            "build",
+            "maximize",
+            "eclipse");
+        if (args.length == 2 && args[0].equalsIgnoreCase("eclipse"))
+            return getListOfStringsMatchingLastWord(args, "solar", "lunar");
         if (args.length == 2 && args[0].equalsIgnoreCase("build")) {
             List<String> names = getPasteableStructureNames();
             return getListOfStringsMatchingLastWord(args, names.toArray(new String[0]));
@@ -499,6 +540,9 @@ public class CommandAstralSorcery extends CommandBase {
     }
 
     private void displayHelp(ICommandSender sender) {
+        sender.addChatMessage(
+            new ChatComponentText(
+                "§a/astralsorcery eclipse <solar;lunar>§7 - skips ahead to the start of the next eclipse"));
         sender.addChatMessage(new ChatComponentText("§a/astralsorcery constellation§7 - lists all constellations"));
         sender.addChatMessage(
             new ChatComponentText(

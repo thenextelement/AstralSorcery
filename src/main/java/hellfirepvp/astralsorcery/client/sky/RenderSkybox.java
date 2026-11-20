@@ -50,7 +50,9 @@ public class RenderSkybox extends IRenderHandler {
 
         // if(true) return;
 
-        if (Config.weakSkyRendersWhitelist.contains(world.provider.dimensionId)) {
+        // weak sky (another mod's sky with constellations on top), except during eclipses: their darkened sun and red
+        // moon need Astral Sorcery's own sky
+        if (Config.weakSkyRendersWhitelist.contains(world.provider.dimensionId) && !eclipse(world)) {
             if (otherSkyRenderer != null) {
                 otherSkyRenderer.render(partialTicks, world, mc);
             } else {
@@ -81,6 +83,16 @@ public class RenderSkybox extends IRenderHandler {
         } else {
             astralSky.render(partialTicks, world, mc);
         }
+    }
+
+    private static boolean eclipse(World world) {
+        hellfirepvp.astralsorcery.common.constellation.distribution.WorldSkyHandler handle = hellfirepvp.astralsorcery.common.constellation.distribution.ConstellationSkyHandler
+            .getInstance()
+            .getWorldHandler(world);
+        if (handle == null) return false;
+        hellfirepvp.astralsorcery.common.constellation.CelestialEvent e = handle.getCurrentlyActiveEvent();
+        return e == hellfirepvp.astralsorcery.common.constellation.CelestialEvent.SOLAR_ECLIPSE
+            || e == hellfirepvp.astralsorcery.common.constellation.CelestialEvent.LUNAR_ECLIPSE;
     }
 
     public static void resetAstralSkybox() {
