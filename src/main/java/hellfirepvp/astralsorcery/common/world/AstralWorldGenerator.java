@@ -27,6 +27,7 @@ import hellfirepvp.astralsorcery.common.world.retrogen.ChunkVersionController;
 import hellfirepvp.astralsorcery.common.world.structure.StructureAncientShrine;
 import hellfirepvp.astralsorcery.common.world.structure.StructureDesertShrine;
 import hellfirepvp.astralsorcery.common.world.structure.StructureSmallShrine;
+import hellfirepvp.astralsorcery.common.world.structure.WorldGenAttributeStructure;
 
 /**
  * This class is part of the Astral Sorcery Mod
@@ -104,12 +105,25 @@ public class AstralWorldGenerator implements IWorldGenerator {
         long zSeed = rand.nextLong() >> 2 + 1L;
         long chunkSeed = (xSeed * chunkX + zSeed * chunkZ) ^ worldSeed;
 
+        // every attribute gets the same chunk seed, so structures that pass in one chunk all pick the same spot: once
+        // one has been placed, the others are skipped (they used to be kept apart only by disjoint biome lists)
+        boolean structurePlaced = false;
         for (WorldGenAttribute attribute : worldGenAttributes) {
             if (attribute.attributeVersion > lastKnownChunkVersion) {
+                boolean structure = attribute instanceof WorldGenAttributeStructure;
+                if (structure && structurePlaced) continue;
+                int before = structure ? structureCount(world) : 0;
                 rand.setSeed(chunkSeed);
                 attribute.generate(rand, chunkX, chunkZ, world);
+                if (structure && structureCount(world) > before) structurePlaced = true;
             }
         }
+    }
+
+    private static int structureCount(World world) {
+        hellfirepvp.astralsorcery.common.data.world.data.StructureGenBuffer buf = hellfirepvp.astralsorcery.common.data.world.WorldCacheManager
+            .getOrLoadData(world, hellfirepvp.astralsorcery.common.data.world.WorldCacheManager.SaveKey.STRUCTURE_GEN);
+        return buf.getTotalCount();
     }
 
 }
