@@ -321,6 +321,7 @@ public class RenderDefaultSkybox extends IRenderHandler {
         float f16 = 1.0F - Minecraft.getMinecraft().theWorld.getRainStrength(partialTicks);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, f16);
         GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
+        ShaderSunPath.tilt();
         GL11.glRotatef(Minecraft.getMinecraft().theWorld.getCelestialAngle(partialTicks) * 360.0F, 1.0F, 0.0F, 0.0F);
         float f17 = 30.0F;
         Minecraft.getMinecraft().renderEngine.bindTexture(MC_DEF_SUN_PNG);

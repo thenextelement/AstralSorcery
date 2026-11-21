@@ -337,6 +337,7 @@ public class RenderAstralSkybox extends IRenderHandler {
         float alphaSubRain = 1.0F - Minecraft.getMinecraft().theWorld.getRainStrength(partialTicks);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, alphaSubRain);
         GL11.glRotatef(-90.0F, 0.0F, 1.0F, 0.0F);
+        ShaderSunPath.tilt();
         GL11.glRotatef(Minecraft.getMinecraft().theWorld.getCelestialAngle(partialTicks) * 360.0F, 1.0F, 0.0F, 0.0F);
 
         WorldSkyHandler handle = ConstellationSkyHandler.getInstance()
@@ -469,6 +470,7 @@ public class RenderAstralSkybox extends IRenderHandler {
         float alphaSubRain = 1.0F - Minecraft.getMinecraft().theWorld.getRainStrength(pticks);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, alphaSubRain);
         GL11.glRotatef(-90F, 0F, 1F, 0F);
+        ShaderSunPath.tilt();
         GL11.glRotatef(Minecraft.getMinecraft().theWorld.getCelestialAngle(pticks) * 360.0F, 1.0F, 0.0F, 0.0F);
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glDepthMask(false);
