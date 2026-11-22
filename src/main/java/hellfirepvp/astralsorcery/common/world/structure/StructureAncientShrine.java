@@ -56,7 +56,20 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
         if (!canSpawnShrineCorner(world, pos.add(0, 0, -7))) return false;
         if (!canSpawnShrineCorner(world, pos.add(7, 0, 0))) return false;
         if (!canSpawnShrineCorner(world, pos.add(-7, 0, 0))) return false;
-        return true;
+        return !liquidNear(world, pos);
+    }
+
+    /**
+     * Liquid anywhere over the shrine's footprint (9 blocks out) and a 2 block margin, at the ground or the shrine's
+     * floor: the corner checks missed ponds and rivers inside or right beside it, whose water then flowed in.
+     */
+    private static boolean liquidNear(World world, BlockPos pos) {
+        for (int dx = -11; dx <= 11; dx += 2) for (int dz = -11; dz <= 11; dz += 2) {
+            int x = pos.getX() + dx, z = pos.getZ() + dz;
+            if (onLiquid(world, x, world.getTopSolidOrLiquidBlock(x, z), z)) return true;
+            if (onLiquid(world, x, pos.getY(), z)) return true;
+        }
+        return false;
     }
 
     @Override
