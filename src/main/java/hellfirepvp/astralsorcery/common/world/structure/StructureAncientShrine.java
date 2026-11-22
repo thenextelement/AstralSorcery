@@ -51,6 +51,11 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
         if (!canSpawnShrineCorner(world, pos.add(7, 0, -7))) return false;
         if (!canSpawnShrineCorner(world, pos.add(7, 0, 7))) return false;
         if (!canSpawnShrineCorner(world, pos.add(-7, 0, -7))) return false;
+        // edge midpoints too: a narrow river or pond can run between the corners
+        if (!canSpawnShrineCorner(world, pos.add(0, 0, 7))) return false;
+        if (!canSpawnShrineCorner(world, pos.add(0, 0, -7))) return false;
+        if (!canSpawnShrineCorner(world, pos.add(7, 0, 0))) return false;
+        if (!canSpawnShrineCorner(world, pos.add(-7, 0, 0))) return false;
         return true;
     }
 
@@ -71,13 +76,18 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
     }
 
     /**
-     * Whether the ground at this column's surface is water or lava: with biome rules ignored (MQ lets ancient shrines
-     * spawn in any biome) a shrine could otherwise stand in the sea, a lake or a river.
+     * Whether this column is under or on water or lava: with biome rules ignored (MQ lets ancient shrines spawn in any
+     * biome) a shrine could otherwise stand in the sea, a lake or a river. {@code surfaceY} comes from
+     * getTopSolidOrLiquidBlock, which passes through water (it doesn't block movement) and returns the height above
+     * the sea or river bed, so the liquid is at and above {@code surfaceY}, not below it.
      */
     private static boolean onLiquid(World world, int x, int surfaceY, int z) {
-        return world.getBlock(x, surfaceY - 1, z)
-            .getMaterial()
-            .isLiquid();
+        for (int y = surfaceY - 1; y <= surfaceY + 2; y++) {
+            if (world.getBlock(x, y, z)
+                .getMaterial()
+                .isLiquid()) return true;
+        }
+        return false;
     }
 
     private boolean isApplicableBiome(World world, BlockPos pos) {
