@@ -102,6 +102,8 @@ public class ItemWand extends Item implements ISpecialInteractItem {
                     continue;
                 }
                 int top = worldIn.getTopSolidOrLiquidBlock(rPos.getX(), rPos.getZ());
+                // MQ: a player underground sees the marker near their own height, not at the surface far above
+                top = Math.min(top, (int) entityIn.posY + 2);
                 double dstr = ConstellationSkyHandler.getInstance()
                     .getCurrentDaytimeDistribution(worldIn);
                 if (dstr > 1E-4) {

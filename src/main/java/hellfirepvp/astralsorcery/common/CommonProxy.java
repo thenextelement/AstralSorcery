@@ -123,7 +123,10 @@ public class CommonProxy implements IGuiHandler {
         ConstellationPerks.addDynamicConfigEntries();
         hellfirepvp.astralsorcery.common.constellation.cape.CapeEffectRegistry.addDynamicConfigEntries();
         Config.addDynamicEntry(TileTreeBeacon.ConfigEntryTreeBeacon.instance);
-        // Config.addDynamicEntry(TileOreGenerator.ConfigEntryMultiOre.instance);
+        // MQ: treasure shrine (upstream TileOreGenerator's multi-ore entry) and rock crystal veins
+        Config.addDynamicEntry(hellfirepvp.astralsorcery.common.world.OreGenerators.Config.INSTANCE);
+        Config.addDynamicEntry(hellfirepvp.astralsorcery.common.world.TreasureShrines.Config.INSTANCE);
+        Config.addDynamicEntry(hellfirepvp.astralsorcery.common.world.RockCrystalVeins.Settings.INSTANCE);
         // Config.addDynamicEntry(TileChalice.ConfigEntryChalice.instance);
         Config.addDynamicEntry(ConstellationPerkLevelManager.getLevelConfigurations());
     }
@@ -305,6 +308,11 @@ public class CommonProxy implements IGuiHandler {
     }
 
     public void postInit() {
+        // MQ: treasure shrines, their ore generators and deep rock crystal veins
+        hellfirepvp.astralsorcery.common.world.TreasureShrines.register();
+        hellfirepvp.astralsorcery.common.world.RockCrystalVeins.register();
+        registerEventHandler(hellfirepvp.astralsorcery.common.world.OreGenerators.HANDLER);
+
         ModIntegrationBloodMagic.sendIMC();
 
         // ore -> dust grindstone recipes need every mod's ore dictionary entries

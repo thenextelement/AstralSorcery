@@ -41,20 +41,10 @@ public class GenAttributeRockCrystals extends WorldGenAttribute {
             int xPos = chunkX * 16 + random.nextInt(16) + 8;
             int zPos = chunkZ * 16 + random.nextInt(16) + 8;
             int yPos = 2 + random.nextInt(4);
-            BlockPos pos = new BlockPos(xPos, yPos, zPos);
-            Block state = world.getBlock(pos.getX(), pos.getY(), pos.getZ());
-            if (state.equals(Blocks.stone)) {
-                // was setBlock(stone, meta) after the port: rock crystal ore never generated
-                world.setBlock(
-                    pos.getX(),
-                    pos.getY(),
-                    pos.getZ(),
-                    BlocksAS.customOre,
-                    BlockCustomOre.OreType.ROCK_CRYSTAL.getMeta(),
-                    3);
-                RockCrystalBuffer buf = WorldCacheManager.getOrLoadData(world, WorldCacheManager.SaveKey.ROCK_CRYSTAL);
-                buf.addOre(pos);
-            }
+            // MQ: a vein of 2-3 blocks (RockCrystalVeins), in stone or deepslate, kept inside this chunk's population area
+            int x0 = chunkX * 16 + 8, z0 = chunkZ * 16 + 8;
+            hellfirepvp.astralsorcery.common.world.RockCrystalVeins
+                .vein(world, random, xPos, yPos, zPos, x0, 1, z0, x0 + 15, 255, z0 + 15);
         }
     }
 }
