@@ -116,14 +116,14 @@ public class RenderAstralSkybox extends IRenderHandler {
         for (int i = 0; i < starLists.length; i++) {
             starLists[i] = new StarDList();
         }
-        Tessellator tess = Tessellator.instance;
         // VertexBuffer vb = Tessellator.getInstance().getBuffer();
 
         Random vRand = new Random(worldSeed);
-        int list = GLAllocation.generateDisplayLists(20);
         for (int i = 0; i < starLists.length; i++) {
             StarDList l = starLists[i];
-            l.glList = list + i;
+            // one list each, so cleanStarVertices' per-list deleteDisplayLists frees exactly what was allocated
+            // (GLAllocation remembers a range under its first number only)
+            l.glList = GLAllocation.generateDisplayLists(1);
             l.sinDivisor = 10 + vRand.nextInt(15);
             switch (i / (starLists.length / 4)) {
                 case 0:
@@ -141,6 +141,8 @@ public class RenderAstralSkybox extends IRenderHandler {
             }
             GL11.glNewList(l.glList, GL11.GL_COMPILE);
             l.resource.bind();
+            // fetched inside the list: see RenderDefaultSkybox.setupDefaultSkybox
+            Tessellator tess = Tessellator.instance;
             tess.startDrawingQuads();
             // vb.begin(7, DefaultVertexFormats.POSITION_TEX);
             setupStars(tess, vRand, starAmountMap[i], starSizeMap[i]);

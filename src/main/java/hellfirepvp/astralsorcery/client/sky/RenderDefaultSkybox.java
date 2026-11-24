@@ -53,15 +53,16 @@ public class RenderDefaultSkybox extends IRenderHandler {
         // vertexBufferFormat.addElement(new VertexFormatElement(0, VertexFormatElement.EnumType.FLOAT,
         // VertexFormatElement.EnumUsage.POSITION, 3));
 
-        Tessellator tessellator = Tessellator.instance;
-        // net.minecraft.client.renderer.VertexBuffer vb = tessellator.getBuffer();
-
-        setupStars(tessellator);
-        setupSky1(tessellator);
-        setupSky2(tessellator);
+        // Each list fetches the Tessellator after its glNewList: under Angelica/GTNHLib, Tessellator.instance inside a
+        // display list is a different (capturing) tessellator than outside. Starting on one fetched before glNewList and
+        // drawing on the one inside left the outer tessellator mid-draw with the stars in it; that geometry was later
+        // flushed into whatever list compiled next (Simple Skin Backport's arm: the inventory "black box").
+        setupStars();
+        setupSky1();
+        setupSky2();
     }
 
-    private static void setupSky2(Tessellator tess) {
+    private static void setupSky2() {
         // if (sky2VBO != null) sky2VBO.deleteGlBuffers();
 
         if (glSkyList2 >= 0) {
@@ -78,13 +79,14 @@ public class RenderDefaultSkybox extends IRenderHandler {
         // } else {
         glSkyList2 = GLAllocation.generateDisplayLists(1);
         GL11.glNewList(glSkyList2, GL11.GL_COMPILE);
+        Tessellator tess = Tessellator.instance;
         setupSkyVertices(tess, -16.0F, true);
-        Tessellator.instance.draw();
+        tess.draw();
         GL11.glEndList();
         // }
     }
 
-    private static void setupSky1(Tessellator tess) {
+    private static void setupSky1() {
         // if (skyVBO != null) skyVBO.deleteGlBuffers();
 
         if (glSkyList >= 0) {
@@ -101,13 +103,14 @@ public class RenderDefaultSkybox extends IRenderHandler {
         // } else {
         glSkyList = GLAllocation.generateDisplayLists(1);
         GL11.glNewList(glSkyList, GL11.GL_COMPILE);
+        Tessellator tess = Tessellator.instance;
         setupSkyVertices(tess, 16.0F, false);
-        Tessellator.instance.draw();
+        tess.draw();
         GL11.glEndList();
         // }
     }
 
-    private static void setupStars(Tessellator tess) {
+    private static void setupStars() {
         // if (starVBO != null) starVBO.deleteGlBuffers();
 
         if (starGLCallList >= 0) {
@@ -125,8 +128,9 @@ public class RenderDefaultSkybox extends IRenderHandler {
         starGLCallList = GLAllocation.generateDisplayLists(1);
         GL11.glPushMatrix();
         GL11.glNewList(starGLCallList, GL11.GL_COMPILE);
+        Tessellator tess = Tessellator.instance;
         setupStarVertices(tess);
-        Tessellator.instance.draw();
+        tess.draw();
         GL11.glEndList();
         GL11.glPopMatrix();
         // }
