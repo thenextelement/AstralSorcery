@@ -17,6 +17,7 @@ import net.minecraft.world.IBlockAccess;
 import org.lwjgl.opengl.GL11;
 
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
+import hellfirepvp.astralsorcery.common.block.BlockInfusedWood;
 import hellfirepvp.astralsorcery.common.block.IMarblePillarBlock;
 import hellfirepvp.astralsorcery.common.block.IMarblePillarBlock.Tex;
 
@@ -72,14 +73,28 @@ public class RenderBlockMarblePillar implements ISimpleBlockRenderingHandler {
         new Element(0, 0, 0, 16, 4, 16, Tex.UPDOWN, Tex.ENGRAVED, Tex.BOTTOM),
         new Element(2, 4, 2, 14, 16, 14, Tex.INNER, Tex.INNER, Tex.BOTTOM) };
 
-    private static Element[] elements(IMarblePillarBlock.Part part) {
+    /*
+     * Infused wood column (1.16 model): an 8 px shaft (4..12) with a 12 px wide, 2 px high cap/base; its textures are
+     * cut out to those widths, so drawing it on the marble pillar's 12 px shaft left the corners see-through.
+     */
+    private static final Element[] WOOD_COLUMN = {
+        new Element(4, 0, 4, 12, 16, 12, Tex.INNER, Tex.INNER, Tex.PILLAR) };
+    private static final Element[] WOOD_COLUMN_TOP = {
+        new Element(2, 14, 2, 14, 16, 14, Tex.UPDOWN, Tex.UPDOWN, Tex.TOP),
+        new Element(4, 0, 4, 12, 14, 12, Tex.INNER, Tex.INNER, Tex.TOP) };
+    private static final Element[] WOOD_COLUMN_BOTTOM = {
+        new Element(2, 0, 2, 14, 2, 14, Tex.UPDOWN, Tex.UPDOWN, Tex.BOTTOM),
+        new Element(4, 2, 4, 12, 16, 12, Tex.INNER, Tex.INNER, Tex.BOTTOM) };
+
+    private static Element[] elements(Block block, IMarblePillarBlock.Part part) {
+        boolean wood = block instanceof BlockInfusedWood;
         switch (part) {
             case PILLAR_TOP:
-                return PILLAR_TOP;
+                return wood ? WOOD_COLUMN_TOP : PILLAR_TOP;
             case PILLAR_BOTTOM:
-                return PILLAR_BOTTOM;
+                return wood ? WOOD_COLUMN_BOTTOM : PILLAR_BOTTOM;
             default:
-                return PILLAR;
+                return wood ? WOOD_COLUMN : PILLAR;
         }
     }
 
@@ -87,7 +102,7 @@ public class RenderBlockMarblePillar implements ISimpleBlockRenderingHandler {
     public void renderInventoryBlock(Block block, int metadata, int modelId, RenderBlocks rb) {
         Element[] els;
         if (IMarblePillarBlock.isPillar(block, metadata)) {
-            els = PILLAR;
+            els = block instanceof BlockInfusedWood ? WOOD_COLUMN : PILLAR;
         } else {
             els = null;
         }
@@ -139,7 +154,7 @@ public class RenderBlockMarblePillar implements ISimpleBlockRenderingHandler {
         rb.renderAllFaces = true; // inner cuboids; Block#shouldSideBeRendered only knows the full block bounds
         boolean any = false;
         try {
-            for (Element e : elements(IMarblePillarBlock.getPart(world, x, y, z))) {
+            for (Element e : elements(block, IMarblePillarBlock.getPart(world, x, y, z))) {
                 currentFaces.set(e.icons(pillar));
                 rb.setRenderBounds(e.x0, e.y0, e.z0, e.x1, e.y1, e.z1);
                 any |= rb.renderStandardBlock(block, x, y, z);
