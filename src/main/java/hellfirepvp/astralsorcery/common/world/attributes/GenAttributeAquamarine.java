@@ -32,12 +32,22 @@ import hellfirepvp.astralsorcery.common.world.WorldGenAttribute;
  */
 public class GenAttributeAquamarine extends WorldGenAttribute {
 
+    private static final boolean DEBUG = Boolean.getBoolean("astralsorcery.debugAquamarine");
+    private static int dbgChunks, dbgSand, dbgWater, dbgMiss;
+
     public GenAttributeAquamarine() {
         super(0);
     }
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world) {
+        if (DEBUG && (++dbgChunks % 50 == 0 || dbgChunks == 1)) org.apache.logging.log4j.LogManager.getLogger("AS-aqua")
+            .info(
+                "aquamarine debug: chunks {} sand hits {} water found {} amount {}",
+                dbgChunks,
+                dbgSand,
+                dbgWater,
+                Config.aquamarineAmount);
         for (int i = 0; i < Config.aquamarineAmount; i++) {
             int rX = (chunkX * 16) + random.nextInt(16) + 8;
             int rY = 48 + random.nextInt(19);
@@ -47,6 +57,7 @@ public class GenAttributeAquamarine extends WorldGenAttribute {
             if (!stateAt.equals(Blocks.sand)) {
                 continue;
             }
+            dbgSand++;
 
             boolean foundWater = false;
             for (int yy = 0; yy < 2; yy++) {
@@ -59,7 +70,18 @@ public class GenAttributeAquamarine extends WorldGenAttribute {
                     break;
                 }
             }
+            if (DEBUG && !foundWater && dbgMiss++ < 40) org.apache.logging.log4j.LogManager.getLogger("AS-aqua")
+                .info(
+                    "aquamarine debug: sand at {} {} {} but above it {} / {}",
+                    rX,
+                    rY,
+                    rZ,
+                    world.getBlock(rX, rY + 1, rZ),
+                    world.getBlock(rX, rY + 2, rZ));
             if (!foundWater) continue;
+            dbgWater++;
+            if (DEBUG && dbgWater <= 40) org.apache.logging.log4j.LogManager.getLogger("AS-aqua")
+                .info("aquamarine debug: placed at {} {} {}", rX, rY, rZ);
 
             world.setBlock(
                 pos.getX(),

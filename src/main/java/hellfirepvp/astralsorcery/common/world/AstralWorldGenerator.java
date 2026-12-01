@@ -60,9 +60,7 @@ public class AstralWorldGenerator implements IWorldGenerator {
         if (Config.marbleAmount > 0) {
             decorators.add(new GenAttributeMarble());
         }
-        if (Config.aquamarineAmount > 0) {
-            decorators.add(new GenAttributeAquamarine());
-        }
+        // aquamarine is placed by LateAquamarine, after every other generator (see there)
 
         worldGenAttributes.addAll(decorators);
         worldGenAttributes.addAll(structures);
@@ -126,4 +124,28 @@ public class AstralWorldGenerator implements IWorldGenerator {
         return buf.getTotalCount();
     }
 
+    /**
+     * Aquamarine goes into sand that lies under water, and much of that sand (lake floors, river banks, the shallows
+     * of swampy biomes) is only laid by biome decoration and by other mods' generators. Run with the other ores at
+     * weight 50 it saw almost none of it: inland waters had no aquamarine at all. Registered on its own with the
+     * highest weight, it runs after every other generator of the chunk.
+     */
+    public static final class LateAquamarine implements cpw.mods.fml.common.IWorldGenerator {
+
+        private final GenAttributeAquamarine aquamarine = new GenAttributeAquamarine();
+
+        @Override
+        public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator,
+            IChunkProvider chunkProvider) {
+            if (Config.aquamarineAmount <= 0 || world.getWorldInfo()
+                .getTerrainType()
+                .equals(WorldType.FLAT)) return;
+            long worldSeed = world.getSeed();
+            Random rand = new Random(worldSeed);
+            long xSeed = rand.nextLong() >> 2 + 1L;
+            long zSeed = rand.nextLong() >> 2 + 1L;
+            rand.setSeed((xSeed * chunkX + zSeed * chunkZ) ^ worldSeed ^ 0x41515541L);
+            aquamarine.generate(rand, chunkX, chunkZ, world);
+        }
+    }
 }

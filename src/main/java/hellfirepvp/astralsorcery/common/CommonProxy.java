@@ -259,6 +259,7 @@ public class CommonProxy implements IGuiHandler {
         registerEventHandler(CelestialGatewaySystem.instance);
 
         GameRegistry.registerWorldGenerator(worldGenerator.setupAttributes(), 50);
+        GameRegistry.registerWorldGenerator(new AstralWorldGenerator.LateAquamarine(), Integer.MAX_VALUE);
         if (Config.enableRetroGen) {
             registerEventHandler(new RetroGenController());
         }
