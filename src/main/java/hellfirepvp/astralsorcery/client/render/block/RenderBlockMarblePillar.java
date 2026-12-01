@@ -77,7 +77,8 @@ public class RenderBlockMarblePillar implements ISimpleBlockRenderingHandler {
      * Infused wood column (1.16 model): an 8 px shaft (4..12) with a 12 px wide, 2 px high cap/base; its textures are
      * cut out to those widths, so drawing it on the marble pillar's 12 px shaft left the corners see-through.
      */
-    private static final Element[] WOOD_COLUMN = { new Element(4, 0, 4, 12, 16, 12, Tex.INNER, Tex.INNER, Tex.PILLAR) };
+    private static final Element[] WOOD_COLUMN = {
+        new Element(4, 0, 4, 12, 16, 12, Tex.INNER, Tex.INNER, Tex.PILLAR) };
     private static final Element[] WOOD_COLUMN_TOP = {
         new Element(2, 14, 2, 14, 16, 14, Tex.UPDOWN, Tex.UPDOWN, Tex.TOP),
         new Element(4, 0, 4, 12, 14, 12, Tex.INNER, Tex.INNER, Tex.TOP) };

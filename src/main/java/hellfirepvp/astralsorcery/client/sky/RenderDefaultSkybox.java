@@ -54,8 +54,7 @@ public class RenderDefaultSkybox extends IRenderHandler {
         // VertexFormatElement.EnumUsage.POSITION, 3));
 
         // Each list fetches the Tessellator after its glNewList: under Angelica/GTNHLib, Tessellator.instance inside a
-        // display list is a different (capturing) tessellator than outside. Starting on one fetched before glNewList
-        // and
+        // display list is a different (capturing) tessellator than outside. Starting on one fetched before glNewList and
         // drawing on the one inside left the outer tessellator mid-draw with the stars in it; that geometry was later
         // flushed into whatever list compiled next (Simple Skin Backport's arm: the inventory "black box").
         setupStars();

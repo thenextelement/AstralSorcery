@@ -28,8 +28,7 @@ import hellfirepvp.astralsorcery.common.lib.BlocksAS;
 import hellfirepvp.astralsorcery.common.util.BlockPos;
 
 /**
- * The treasure shrine's ore generator (upstream TileOreGenerator). 1.12 kept a tile entity on the stone block and
- * caught
+ * The treasure shrine's ore generator (upstream TileOreGenerator). 1.12 kept a tile entity on the stone block and caught
  * its replacement in {@code shouldRefresh}; a tile entity on a plain stone block is not reliable in 1.7.10 (nor in
  * Cubic Chunks' cube saves), so the positions are world saved data instead. When a real player breaks the block there,
  * the next tick puts back stone, or with a 1 in {@code oreChance} chance a random ore from the "treasure_shrine" ore
@@ -176,20 +175,8 @@ public final class OreGenerators extends WorldSavedData {
         @Override
         public void loadFromConfig(Configuration cfg) {
             String s = getConfigurationSection();
-            guaranteedBlocks = cfg.getInt(
-                "guaranteedBlocks",
-                s,
-                guaranteedBlocks,
-                0,
-                Integer.MAX_VALUE,
-                "How often the treasure shrine's block can be broken and will respawn.");
-            oreChance = cfg.getInt(
-                "oreChance",
-                s,
-                oreChance,
-                0,
-                Integer.MAX_VALUE,
-                "1 in this many respawns is an ore instead of stone. 0: always stone.");
+            guaranteedBlocks = cfg.getInt("guaranteedBlocks", s, guaranteedBlocks, 0, Integer.MAX_VALUE, "How often the treasure shrine's block can be broken and will respawn.");
+            oreChance = cfg.getInt("oreChance", s, oreChance, 0, Integer.MAX_VALUE, "1 in this many respawns is an ore instead of stone. 0: always stone.");
         }
     }
 }

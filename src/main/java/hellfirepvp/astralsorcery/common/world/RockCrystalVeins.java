@@ -25,8 +25,7 @@ public final class RockCrystalVeins {
 
     private RockCrystalVeins() {}
 
-    private static final int[][] SIDES = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 },
-        { 0, 0, -1 } };
+    private static final int[][] SIDES = { { 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 }, { 0, -1, 0 }, { 0, 0, 1 }, { 0, 0, -1 } };
     private static Block deepslate;
     private static boolean deepslateLooked;
 
@@ -40,12 +39,7 @@ public final class RockCrystalVeins {
         int placed = 0;
         int cx = x, cy = y, cz = z;
         for (int tries = 0; placed < size && tries < size * 4; tries++) {
-            if (cx >= minX && cx <= maxX
-                && cy >= minY
-                && cy <= maxY
-                && cz >= minZ
-                && cz <= maxZ
-                && host(world.getBlock(cx, cy, cz))) {
+            if (cx >= minX && cx <= maxX && cy >= minY && cy <= maxY && cz >= minZ && cz <= maxZ && host(world.getBlock(cx, cy, cz))) {
                 world.setBlock(cx, cy, cz, BlocksAS.customOre, BlockCustomOre.OreType.ROCK_CRYSTAL.getMeta(), 2);
                 RockCrystalBuffer buf = WorldCacheManager.getOrLoadData(world, WorldCacheManager.SaveKey.ROCK_CRYSTAL);
                 buf.addOre(new BlockPos(cx, cy, cz));
@@ -93,8 +87,7 @@ public final class RockCrystalVeins {
         int x0 = (c[0] << 4) + 8, y0 = (c[1] << 4) + 8, z0 = (c[2] << 4) + 8, floorY = c[3];
         int lo = Math.max(y0, floorY + 1), hi = Math.min(y0 + 15, -1);
         if (lo > hi) return;
-        Random rand = new Random(
-            world.getSeed() ^ c[0] * 341873128712L ^ c[2] * 132897987541L ^ c[1] * 42317861L ^ 0xC7157A1L);
+        Random rand = new Random(world.getSeed() ^ c[0] * 341873128712L ^ c[2] * 132897987541L ^ c[1] * 42317861L ^ 0xC7157A1L);
         int chance = Math.max(1, Config.crystalDensity) * Math.max(1, Settings.deepChance);
         if (rand.nextInt(chance) != 0) return;
         int x = x0 + rand.nextInt(16), y = lo + rand.nextInt(hi - lo + 1), z = z0 + rand.nextInt(16);
@@ -116,13 +109,7 @@ public final class RockCrystalVeins {
             String s = getConfigurationSection();
             minVein = cfg.getInt("minVein", s, minVein, 1, 16, "Smallest rock crystal vein (blocks).");
             maxVein = cfg.getInt("maxVein", s, maxVein, 1, 16, "Largest rock crystal vein (blocks).");
-            deepChance = cfg.getInt(
-                "deepChance",
-                s,
-                deepChance,
-                1,
-                1000,
-                "Cubic worlds below Y 0: 1 in (crystalDensity x this) 16-block cube windows gets a vein. With crystalDensity 5 and 4 windows per column between Y -64 and 0 that is about one deep vein per 5 chunks.");
+            deepChance = cfg.getInt("deepChance", s, deepChance, 1, 1000, "Cubic worlds below Y 0: 1 in (crystalDensity x this) 16-block cube windows gets a vein. With crystalDensity 5 and 4 windows per column between Y -64 and 0 that is about one deep vein per 5 chunks.");
         }
     }
 }

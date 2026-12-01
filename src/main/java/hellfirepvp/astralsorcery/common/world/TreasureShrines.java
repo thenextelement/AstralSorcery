@@ -14,8 +14,8 @@ import hellfirepvp.astralsorcery.AstralSorcery;
 import hellfirepvp.astralsorcery.common.block.BlockMarble;
 import hellfirepvp.astralsorcery.common.data.config.entry.ConfigEntry;
 import hellfirepvp.astralsorcery.common.lib.BlocksAS;
-import hellfirepvp.astralsorcery.common.util.BlockPos;
 import hellfirepvp.astralsorcery.common.util.struct.BlockMeta;
+import hellfirepvp.astralsorcery.common.util.BlockPos;
 import hellfirepvp.astralsorcery.common.util.struct.StructureBlockArray;
 
 /**
@@ -43,8 +43,7 @@ public final class TreasureShrines {
         if (!Config.enabled) return;
         boolean cubic = registerCubic();
         GameRegistry.registerWorldGenerator(new Legacy(), 50);
-        AstralSorcery.log
-            .info("Treasure shrines: " + (cubic ? "cube populator (all depths) + " : "") + "world generator");
+        AstralSorcery.log.info("Treasure shrines: " + (cubic ? "cube populator (all depths) + " : "") + "world generator");
     }
 
     // --- placement ---
@@ -84,8 +83,7 @@ public final class TreasureShrines {
 
     /**
      * The side a cave lies on (direction index | tunnel length << 2), or -1: the 9x9x9 shrine volume must be all solid
-     * full blocks (no cave, no liquid, no tile entity), and a 2-high air gap must open 1-3 blocks past one of its
-     * walls.
+     * full blocks (no cave, no liquid, no tile entity), and a 2-high air gap must open 1-3 blocks past one of its walls.
      */
     private static int caveSide(World world, int x, int y, int z) {
         for (int xx = -4; xx <= 4; xx++) for (int zz = -4; zz <= 4; zz++) for (int yy = 0; yy <= 8; yy++) {
@@ -127,8 +125,7 @@ public final class TreasureShrines {
         int x0 = c[0] << 4, y0 = c[1] << 4, z0 = c[2] << 4, floorY = c[3];
         int lo = Math.max(y0 + 1, floorY + 4), hi = Math.min(y0 + 22, Config.maxY);
         if (lo > hi) return;
-        Random rand = new Random(
-            world.getSeed() ^ c[0] * 341873128712L ^ c[2] * 132897987541L ^ c[1] * 42317861L ^ 0x7EA5L);
+        Random rand = new Random(world.getSeed() ^ c[0] * 341873128712L ^ c[2] * 132897987541L ^ c[1] * 42317861L ^ 0x7EA5L);
         if (rand.nextInt(Math.max(1, Config.cubeChance)) != 0) return;
         for (int i = 0; i < 15; i++) {
             int x = x0 + 11 + rand.nextInt(10), z = z0 + 11 + rand.nextInt(10);
@@ -230,34 +227,12 @@ public final class TreasureShrines {
         @Override
         public void loadFromConfig(Configuration cfg) {
             String s = getConfigurationSection();
-            enabled = cfg.getBoolean(
-                "enabled",
-                s,
-                enabled,
-                "Generate treasure shrines: sealed marble chambers next to caves with an ore-regenerating stone block.");
+            enabled = cfg.getBoolean("enabled", s, enabled, "Generate treasure shrines: sealed marble chambers next to caves with an ore-regenerating stone block.");
             anyDimension = cfg.getBoolean("anyDimension", s, anyDimension, "Also generate them outside the Overworld.");
-            minY = cfg.getInt(
-                "minY",
-                s,
-                minY,
-                1,
-                255,
-                "Lowest Y in worlds without Et Futurum's cubic shape. Cubic worlds go down to just above their floor (below Y 0).");
+            minY = cfg.getInt("minY", s, minY, 1, 255, "Lowest Y in worlds without Et Futurum's cubic shape. Cubic worlds go down to just above their floor (below Y 0).");
             maxY = cfg.getInt("maxY", s, maxY, 1, 255, "Highest Y of the shrine's floor.");
-            chunkChance = cfg.getInt(
-                "chunkChance",
-                s,
-                chunkChance,
-                1,
-                10000,
-                "Worlds without the cubic shape: 1 in this many chunks tries to place one (upstream: 20).");
-            cubeChance = cfg.getInt(
-                "cubeChance",
-                s,
-                cubeChance,
-                1,
-                100000,
-                "Cubic worlds: 1 in this many cube population windows (16 high) between the floor and maxY tries to place one. With about 6 windows per column between Y -64 and 40, 90 is about one try per 15 chunks.");
+            chunkChance = cfg.getInt("chunkChance", s, chunkChance, 1, 10000, "Worlds without the cubic shape: 1 in this many chunks tries to place one (upstream: 20).");
+            cubeChance = cfg.getInt("cubeChance", s, cubeChance, 1, 100000, "Cubic worlds: 1 in this many cube population windows (16 high) between the floor and maxY tries to place one. With about 6 windows per column between Y -64 and 40, 90 is about one try per 15 chunks.");
         }
     }
 }
