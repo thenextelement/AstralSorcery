@@ -1,5 +1,10 @@
 // Add any additional repositories for your dependencies here.
 
 repositories {
-
+    // The MQ Et Futurum Requiem fork's builds (dependencies.gradle), when devjars/etfuturum-dev.jar is not there
+    maven {
+        name = "JitPack"
+        url = "https://jitpack.io"
+        content { includeGroup("com.github.thenextelement") }
+    }
 }

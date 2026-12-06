@@ -61,11 +61,46 @@ public abstract class WorldGenAttributeStructure extends WorldGenAttributeCommon
     public void generate(Random random, int chunkX, int chunkZ, World world) {
         if (generatingStructure) return;
         generatingStructure = true;
+        popChunkX = chunkX;
+        popChunkZ = chunkZ;
         try {
             super.generate(random, chunkX, chunkZ, world);
         } finally {
             generatingStructure = false;
         }
+    }
+
+    /** The chunk being populated while {@link #generate(Random, int, int, World)} runs. */
+    private static int popChunkX, popChunkZ;
+
+    /**
+     * How far from the generation position, in x and z, this structure reads or sets blocks: the template's extent by
+     * default. Every read has to stay inside the 2x2 chunks being populated (chunk*16 .. chunk*16+31), or it loads and
+     * generates a neighbouring chunk in the middle of population.
+     */
+    protected int scanRadius() {
+        int r = 0;
+        for (hellfirepvp.astralsorcery.common.util.BlockPos rel : getStructureTemplate().getPattern()
+            .keySet()) r = Math.max(r, Math.max(Math.abs(rel.getX()), Math.abs(rel.getZ())));
+        return r;
+    }
+
+    /**
+     * A generation position whose {@link #scanRadius()} stays inside the chunks being populated: the usual chunk*16+8
+     * .. +23, narrowed for structures that reach further than 8 blocks.
+     */
+    protected hellfirepvp.astralsorcery.common.util.BlockPos windowPosition(int chX, int chZ, World world,
+        Random rand) {
+        int lo = Math.min(15, Math.max(8, scanRadius()));
+        int span = 32 - 2 * lo;
+        int rX = chX * 16 + lo + rand.nextInt(span);
+        int rZ = chZ * 16 + lo + rand.nextInt(span);
+        return new hellfirepvp.astralsorcery.common.util.BlockPos(rX, world.getTopSolidOrLiquidBlock(rX, rZ), rZ);
+    }
+
+    /** Whether vanilla logs and leaves count as ground this structure may replace (forest shrines need it). */
+    protected boolean buildsOverVanillaTrees() {
+        return false;
     }
 
     /** Where the template's origin goes for a generation position (the desert shrine sits one lower). */
@@ -76,17 +111,25 @@ public abstract class WorldGenAttributeStructure extends WorldGenAttributeCommon
 
     /**
      * MQ: never build over another generator's work. Every block the template would set must replace natural ground,
-     * water, plants or air: no trees (a greatwood, a vanilla oak), no other structure (a Travel Hut, a village house),
+     * water, plants or air: no trees (a greatwood; vanilla ones only where {@link #buildsOverVanillaTrees()}), no other
+     * structure (a Travel Hut, a village house),
      * nothing with a tile entity. Otherwise this site is skipped.
      */
     @Override
     public void tryGenerateAtPosition(hellfirepvp.astralsorcery.common.util.BlockPos pos, World world,
         java.util.Random random) {
+        if (generatingStructure) {
+            int r = scanRadius(), minX = popChunkX * 16, minZ = popChunkZ * 16;
+            if (pos.getX() - r < minX || pos.getX() + r > minX + 31
+                || pos.getZ() - r < minZ
+                || pos.getZ() + r > minZ + 31) return;
+        }
+        boolean trees = buildsOverVanillaTrees();
         hellfirepvp.astralsorcery.common.util.BlockPos o = placementOrigin(pos);
         for (hellfirepvp.astralsorcery.common.util.BlockPos rel : getStructureTemplate().getPattern()
             .keySet()) {
             int x = o.getX() + rel.getX(), y = o.getY() + rel.getY(), z = o.getZ() + rel.getZ();
-            if (!hellfirepvp.astralsorcery.common.world.NaturalGround.isNatural(world, x, y, z, false)) return;
+            if (!hellfirepvp.astralsorcery.common.world.NaturalGround.isNatural(world, x, y, z, trees)) return;
         }
         super.tryGenerateAtPosition(pos, world, random);
     }

@@ -484,7 +484,6 @@ public class RegistryRecipes {
         return new ItemStack(BlocksAS.blockBlackMarble, amount, type.getMeta());
     }
 
-    @SuppressWarnings("unchecked")
     /**
      * 1.16 infused wood: everything is cut from infused wood planks at the luminous crafting table (40 ticks, 100
      * starlight each); vibrant infused wood comes from the starlight infuser.
@@ -544,6 +543,7 @@ public class RegistryRecipes {
             hellfirepvp.astralsorcery.common.block.BlockInfusedWood.WoodType.RAW.asStack());
     }
 
+    @SuppressWarnings("unchecked")
     private static void addRecipe(CraftingManager manager, net.minecraft.item.crafting.IRecipe recipe) {
         manager.getRecipeList()
             .add(recipe);

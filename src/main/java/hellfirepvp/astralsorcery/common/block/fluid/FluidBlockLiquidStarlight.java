@@ -189,15 +189,21 @@ public class FluidBlockLiquidStarlight extends BlockFluidClassic {
     }
 
     private static final String INFUSE_TICKS = "astralsorcery:infusedWoodTicks";
+    private static final String INFUSE_LAST = "astralsorcery:infusedWoodLast";
 
     /**
      * 1.16's liquid starlight recipe: logs resting in liquid starlight start turning into infused wood after five
-     * ticks, then one log each tick.
+     * ticks, then one log each tick. An item touching several starlight blocks collides with each of them every tick,
+     * so it is handled only once a tick, and never after its last log is used up.
      */
     private static void infuseWood(EntityItem item) {
+        if (item.isDead) return;
         net.minecraft.item.ItemStack stack = item.getEntityItem();
         if (stack == null || stack.stackSize <= 0 || !isLog(stack)) return;
         net.minecraft.nbt.NBTTagCompound data = item.getEntityData();
+        long now = item.worldObj.getTotalWorldTime();
+        if (data.hasKey(INFUSE_LAST) && data.getLong(INFUSE_LAST) == now) return;
+        data.setLong(INFUSE_LAST, now);
         int ticks = data.getInteger(INFUSE_TICKS) + 1;
         data.setInteger(INFUSE_TICKS, ticks);
         if (ticks <= 5) return;

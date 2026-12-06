@@ -37,6 +37,12 @@ public class StructureSmallShrine extends WorldGenAttributeStructure {
         this.idealDistance = 256F;
     }
 
+    /** Small shrines generate in forests, where vanilla trees cover almost every site. */
+    @Override
+    protected boolean buildsOverVanillaTrees() {
+        return true;
+    }
+
     @Override
     public void generate(BlockPos pos, World world, Random rand) {
         getStructureTemplate().placeInWorld(world, pos);
@@ -80,9 +86,6 @@ public class StructureSmallShrine extends WorldGenAttributeStructure {
 
     @Override
     public BlockPos getGenerationPosition(int chX, int chZ, World world, Random rand) {
-        int rX = (chX * 16) + rand.nextInt(16) + 8;
-        int rZ = (chZ * 16) + rand.nextInt(16) + 8;
-        int rY = world.getTopSolidOrLiquidBlock(rX, rZ);
-        return new BlockPos(rX, rY, rZ);
+        return windowPosition(chX, chZ, world, rand);
     }
 }

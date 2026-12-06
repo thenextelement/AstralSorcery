@@ -37,6 +37,12 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
         this.idealDistance = 512F;
     }
 
+    /** {@link #liquidNear} looks 11 blocks out, past the template's edge. */
+    @Override
+    protected int scanRadius() {
+        return Math.max(super.scanRadius(), 11);
+    }
+
     @Override
     public void generate(BlockPos pos, World world, Random rand) {
         getStructureTemplate().placeInWorld(world, pos);
@@ -74,10 +80,7 @@ public class StructureAncientShrine extends WorldGenAttributeStructure {
 
     @Override
     public BlockPos getGenerationPosition(int chX, int chZ, World world, Random rand) {
-        int rX = (chX * 16) + rand.nextInt(16) + 8;
-        int rZ = (chZ * 16) + rand.nextInt(16) + 8;
-        int rY = world.getTopSolidOrLiquidBlock(rX, rZ);
-        return new BlockPos(rX, rY, rZ);
+        return windowPosition(chX, chZ, world, rand);
     }
 
     private boolean canSpawnShrineCorner(World world, BlockPos pos) {

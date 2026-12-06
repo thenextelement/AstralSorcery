@@ -46,11 +46,18 @@ dependencies {
 
     compileOnly('curse.maven:minetweaker3-224029:2255759')
 
-    // Et Futurum Requiem: optional, the vicio mantle then flies like (and with) EFR's elytra
-    compileOnly(files("${rootProject.projectDir}/../devjars/etfuturum-dev.jar"))
-    // Uncomment to test the EFR elytra integration in the dev client/server
+    // Et Futurum Requiem: optional, the vicio mantle then flies like (and with) EFR's elytra. Always the MQ fork, never
+    // upstream EFR: IdeaProjects/devjars/etfuturum-dev.jar when it is there, otherwise (CI, JitPack, a fresh clone) the
+    // fork's JitPack build (github.com/thenextelement/Et-Futurum-Requiem, branch CubicChunksTest).
     // transitive = false: keeps Hodgepodge/Baubles out; it needs GTNHLib, CodeChickenLib, UniMixins (already present)
-    runtimeOnlyNonPublishable(files("${rootProject.projectDir}/../devjars/etfuturum-dev.jar"))
+    def efrDevJar = file("${rootProject.projectDir}/../devjars/etfuturum-dev.jar")
+    if (efrDevJar.exists()) {
+        compileOnly(files(efrDevJar))
+        runtimeOnlyNonPublishable(files(efrDevJar))
+    } else {
+        compileOnly("com.github.thenextelement:Et-Futurum-Requiem:705d39bfd5:dev") { transitive = false }
+        runtimeOnlyNonPublishable("com.github.thenextelement:Et-Futurum-Requiem:705d39bfd5:dev") { transitive = false }
+    }
     // Uncomment to test MineTweaker scripts in the dev client/server (run/scripts/*.zs)
     // runtimeOnlyNonPublishable(rfg.deobf('curse.maven:minetweaker3-224029:2255759'))
 
